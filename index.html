@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Gowun+Batang&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=a1f31f50">
+<link rel="stylesheet" href="css/styles.css?v=005cf764">
 </head>
 <body>
 <div class="runhead gutter">
@@ -126,6 +126,7 @@
       <a href="#community">community</a>
       <a href="#bucket-list">bucket list</a>
       <a href="#menu">café menu</a>
+      <a href="#guestbook" hidden>guestbook</a>
       <a href="#contact">contact</a>
     </div>
   </nav>
@@ -377,6 +378,36 @@
     <p class="menu-foot">Ask about today&rsquo;s special: trying something new.</p>
   </div>
 </section>
+
+  <!-- Hidden until js/guestbook.js has its link. Notes are approved in the Google Sheet, see README. -->
+  <section class="block gutter guestbook" id="guestbook" hidden>
+    <div class="block-in">
+      <div class="block-head"><h2>Guest<em>book</em></h2><span class="sub">notes from friends</span></div>
+      <div class="gb">
+        <form class="gb-form" id="gb-form">
+          <p class="gb-invite">You stopped by! Leave a short note, or tell me about a café I should try.</p>
+          <fieldset class="gb-kinds">
+            <legend class="sr-only">What are you leaving?</legend>
+            <label><input type="radio" name="type" value="note" checked><span>a note</span></label>
+            <label><input type="radio" name="type" value="cafe"><span>a café tip</span></label>
+          </fieldset>
+          <label class="gb-field" id="gb-cafe-row" hidden><span>Which café, and where</span><input type="text" name="cafe" maxlength="80" autocomplete="off"></label>
+          <label class="gb-field"><span id="gb-note-label">Your note</span><textarea name="note" rows="3" maxlength="240" required></textarea></label>
+          <span class="gb-left" id="gb-left" aria-hidden="true">0 / 240</span>
+          <label class="gb-field"><span>Your name</span><input type="text" name="name" maxlength="40" autocomplete="given-name" required></label>
+          <div class="gb-trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button type="submit" class="gb-send">leave it for me</button>
+          <p class="gb-fine">I read every note before it goes up here with your name.</p>
+          <p class="gb-status" id="gb-status" role="status"></p>
+        </form>
+        <div class="gb-pages">
+          <p class="gb-state" id="gb-state">Opening the book…</p>
+          <ul class="gb-notes" id="gb-notes"></ul>
+          <button type="button" class="gb-more" id="gb-more" hidden>read more notes</button>
+        </div>
+      </div>
+    </div>
+  </section>
   </main>
 </div>
 
@@ -399,6 +430,7 @@
   </div>
 </footer>
 
-<script src="js/script.js?v=dbd33d1c"></script>
+<script src="js/script.js?v=4c0a90ee"></script>
+<script src="js/guestbook.js?v=2af66381"></script>
 </body>
 </html>
