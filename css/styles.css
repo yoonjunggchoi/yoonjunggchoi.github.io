@@ -463,8 +463,8 @@ b, strong, .term, .iname { font-weight: 400; }
 }
 
 /* Opening screen: line-drawn smile */
-.smile { display: block; width: min(100%, 230px); height: auto; margin: 0 auto 14px; overflow: visible; fill: none; stroke: var(--wood-deep); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 860px) { .smile { display: none; } }
+.smile { display: block; width: min(100%, 230px); height: auto; margin: 0 auto; overflow: visible; fill: none; stroke: var(--wood-deep); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 860px) { .smile { width: 120px; } }
 
 /* Finished bucket list items: hand-drawn line */
 .bucket-col li.done .term { position: relative; justify-self: start; color: var(--stone); }
@@ -495,9 +495,15 @@ b, strong, .term, .iname { font-weight: 400; }
 .smile .wink { opacity: 0; }
 .smile .open, .smile .wink { transition: opacity .12s ease; }
 .smile .grin { transform-box: view-box; transform-origin: 50% 65%; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
-.smile:hover .open { opacity: 0; }
-.smile:hover .wink { opacity: 1; }
-.smile:hover .grin { transform: rotate(-5deg) scale(1.05); }
+.smile:hover .open, .winking .open { opacity: 0; }
+.smile:hover .wink, .winking .wink { opacity: 1; }
+.smile:hover .grin, .winking .grin { transform: rotate(-5deg) scale(1.05); }
+.smile-btn { display: block; width: min(100%, 230px); margin: 0 auto; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.fact { display: grid; place-items: center; min-height: 3em; margin: -4px auto 0; max-width: 24em; text-align: center; text-wrap: balance; font-family: var(--display); font-style: italic; font-size: 20px; line-height: 1.4; color: var(--wood-deep); }
+.fact.hint { font-family: var(--text); font-style: normal; font-size: 12px; letter-spacing: 0.12em; min-height: 5em; color: var(--stone); }
+@media (max-width: 860px) { .smile-btn { width: 120px; } }
+@media (prefers-reduced-motion: no-preference) { .fact.in { animation: fact-in .45s ease-out; } }
+@keyframes fact-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: no-preference) {
   .smile .wink { stroke-dasharray: none; animation: none; }
   .smile:hover .eyes { animation-play-state: paused; }
