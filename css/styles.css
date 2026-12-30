@@ -511,3 +511,6 @@ b, strong, .term, .iname { font-weight: 400; }
   .now > div, .now > div:first-child { padding: 18px 0; border-left: 0; border-top: 1px solid var(--hair); }
   .now > div:first-child { padding-top: 0; border-top: 0; }
 }
+
+/* Keep the section links to two lines on phones */
+@media (max-width: 480px) { .controls a { letter-spacing: 0.08em; } .controls-inner { column-gap: 13px; } }
