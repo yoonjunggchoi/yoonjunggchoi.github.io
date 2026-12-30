@@ -292,6 +292,14 @@ b, strong, .term, .iname { font-weight: 400; }
 .links-big b { font-weight: 400; font-size: 14px; letter-spacing: 0.06em; }
 .colophon .row { font-size: 10.5px; letter-spacing: 0.22em; border-top: 0; }
 @media (max-width: 560px) { .links-big li + li a { padding-left: 4px; border-left: 0; border-top: 1px solid var(--hair); } }
+/* Copy button beside the email address */
+.links-big .has-copy { position: relative; display: flex; align-items: center; }
+.copy { position: relative; flex: none; min-width: 58px; margin: 23px 0 0 8px; padding: 2px 9px 3px; border: 1px solid var(--hair); border-radius: 999px; background: var(--sheet); color: var(--wood-deep); font: 400 11px/1.5 var(--text); letter-spacing: 0.06em; cursor: pointer; transition: border-color .2s, background .2s; }
+.copy::after { content: ""; position: absolute; inset: -11px -8px; }
+.copy:hover, .copy.done { border-color: var(--wood); }
+.copy.done { background: var(--linen); }
+.copy[hidden] { display: none; }
+@media (min-width: 561px) and (max-width: 940px) { .copy { position: absolute; left: 86px; top: 21px; margin: 0; } }
 
 /* Skills */
 .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); }
