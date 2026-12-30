@@ -73,7 +73,7 @@
         if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["now", "work", "penn", "off-the-clock", "photo-journal", "things-i-love", "community", "friends", "bucket-list", "menu", "contact"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    ["about", "now", "work", "penn", "off-the-clock", "photo-journal", "things-i-love", "community", "friends", "bucket-list", "menu", "contact"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 
   // Finished bucket list items: draw the line when the item scrolls into view

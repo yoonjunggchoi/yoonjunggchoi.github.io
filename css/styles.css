@@ -394,7 +394,12 @@ b, strong, .term, .iname { font-weight: 400; }
 .intro-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; margin-bottom: 44px; }
 .intro-row .lead { margin: 0; }
 .intro-row .ph { max-width: 320px; width: 100%; justify-self: end; }
+.intro-row.flip { grid-template-columns: minmax(220px, 320px) 1fr; margin-bottom: 0; }
+.intro-row.flip .ph { justify-self: start; }
+.intro-row.flip .ph img { object-position: 50% 50%; }
+.intro-row.flip .lead { margin-bottom: 0; }
 @media (max-width: 760px) { .intro-row { grid-template-columns: 1fr; } .intro-row .ph { justify-self: start; } }
+@media (max-width: 760px) { .intro-row.flip { grid-template-columns: 1fr; } }
 
 .journal { background-color: #FDFBF7; background-image: var(--paper-grain); padding-top: clamp(64px, 9vw, 112px); padding-bottom: clamp(64px, 9vw, 112px); border-top: 1px solid var(--hair); }
 .collage { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(14px, 2.4vw, 28px); align-items: start; }
