@@ -514,3 +514,9 @@ b, strong, .term, .iname { font-weight: 400; }
 
 /* Keep the section links to two lines on phones */
 @media (max-width: 480px) { .controls a { letter-spacing: 0.08em; } .controls-inner { column-gap: 13px; } }
+
+/* Journal: LOVE run photo, under the first photo (full width on phones) */
+.ph.love { aspect-ratio: 6 / 5; }
+.ph.love img { object-position: 50% 91%; }
+.collage .c6 { grid-column: 1 / 5; grid-row: 2; margin-top: calc(37.8% - 24px); }
+@media (max-width: 760px) { .collage > div.c6 { grid-column: 1 / -1 !important; } }
