@@ -8,27 +8,47 @@
   });
   var views = Array.prototype.slice.call(document.querySelectorAll(".view"));
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".switch a"));
-  function show(name) {
-    views.forEach(function (v) { v.hidden = v.dataset.view !== name; });
+  function set(name) {
+    views.forEach(function (v) { settle(v); v.hidden = v.dataset.view !== name; });
     tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.v === name)); });
+  }
+  function settle(v) {
+    clearTimeout(v.fading);
+    v.classList.remove("enter", "leave");
+    v.style.top = "";
+    v.inert = false;
+  }
+  // Switch sides with a soft crossfade: the old side fades out on top while the new one fades in
+  function show(name, still) {
+    var from = views.filter(function (v) { return !v.hidden && !v.classList.contains("leave"); })[0];
+    set(name);
+    var to = views.filter(function (v) { return !v.hidden; })[0];
+    if (still || !from || !to || from === to || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    from.style.top = to.offsetTop + "px";
+    from.inert = true;
+    from.hidden = false;
+    from.classList.add("leave");
+    to.classList.add("enter");
+    from.fading = setTimeout(function () { settle(from); from.hidden = true; }, 450);
+    to.fading = setTimeout(function () { settle(to); }, 600);
   }
   function route(scroll) {
     var h = location.hash.slice(1);
     if (h === "personal" || h === "professional") {
-      show(h);
+      show(h, !scroll);
       if (scroll) document.querySelector(".switch").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
     var el = h && document.getElementById(h);
     var v = el && el.closest && el.closest(".view");
-    if (v) { show(v.dataset.view); if (scroll) el.scrollIntoView({ block: "start" }); }
-    else if (!el) show("professional");
+    if (v) { show(v.dataset.view, !scroll); if (scroll) el.scrollIntoView({ block: "start" }); }
+    else if (!el) show("professional", !scroll);
   }
   window.addEventListener("hashchange", function () { route(true); });
   route(false);
   function goTo(entry) {
     var v = entry.el.closest(".view");
-    if (v && v.hidden) show(v.dataset.view);
+    if (v && v.hidden) set(v.dataset.view);
     entry.el.classList.remove("hit");
     void entry.el.offsetWidth;
     entry.el.classList.add("hit");
@@ -55,6 +75,21 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     ["work", "penn", "off-the-clock", "photo-journal", "things-i-love", "community", "friends", "bucket-list", "menu", "contact"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
+
+  // Finished bucket list items: draw the line when the item scrolls into view
+  (function () {
+    var done = Array.prototype.slice.call(document.querySelectorAll(".bucket-col li.done"));
+    done.forEach(function (li) {
+      var s = document.createElement("span");
+      s.className = "sr-only"; s.textContent = "Done";
+      li.appendChild(s);
+    });
+    if (!done.length || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.remove("wait"); io.unobserve(en.target); } });
+    }, { threshold: 1 });
+    done.forEach(function (li) { li.classList.add("wait"); io.observe(li); });
+  })();
 
   // Instagram: fill in the handle to show the buttons
   var IG = "yoonjungg.choi";
