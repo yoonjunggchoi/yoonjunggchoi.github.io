@@ -354,6 +354,10 @@ b, strong, .term, .iname { font-weight: 400; }
 .colophon .say { margin-bottom: 18px; }
 .colophon .say em { font-style: italic; color: var(--wood-deep); }
 .invite { max-width: 52ch; font-size: 16px; line-height: 1.85; color: #6A6058; margin: 0 0 40px; }
+.hello-row { display: flex; align-items: center; gap: clamp(24px, 4vw, 52px); margin-bottom: 40px; }
+.hello-row img { flex: none; width: 190px; height: 190px; border-radius: 50%; object-fit: cover; }
+.hello-row .invite { margin-bottom: 0; }
+@media (max-width: 640px) { .hello-row { flex-direction: column; align-items: flex-start; } .hello-row img { width: 128px; height: 128px; } }
 
 .epigraph { margin: 0; padding: clamp(56px, 8vw, 104px) clamp(18px, 5vw, 64px); text-align: center; border-top: 1px solid var(--hair); }
 .epigraph blockquote { margin: 0 auto; max-width: 30em; font-family: var(--display); font-style: italic; font-weight: 300; font-size: clamp(22px, 2.6vw, 31px); line-height: 1.55; color: var(--ink); text-wrap: balance; }
@@ -394,12 +398,7 @@ b, strong, .term, .iname { font-weight: 400; }
 .intro-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; margin-bottom: 44px; }
 .intro-row .lead { margin: 0; }
 .intro-row .ph { max-width: 320px; width: 100%; justify-self: end; }
-.intro-row.flip { grid-template-columns: minmax(220px, 320px) 1fr; margin-bottom: 0; }
-.intro-row.flip .ph { justify-self: start; }
-.intro-row.flip .ph img { object-position: 50% 50%; }
-.intro-row.flip .lead { margin-bottom: 0; }
 @media (max-width: 760px) { .intro-row { grid-template-columns: 1fr; } .intro-row .ph { justify-self: start; } }
-@media (max-width: 760px) { .intro-row.flip { grid-template-columns: 1fr; } }
 
 .journal { background-color: #FDFBF7; background-image: var(--paper-grain); padding-top: clamp(64px, 9vw, 112px); padding-bottom: clamp(64px, 9vw, 112px); border-top: 1px solid var(--hair); }
 .collage { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(14px, 2.4vw, 28px); align-items: start; }
