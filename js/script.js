@@ -91,6 +91,39 @@
     done.forEach(function (li) { li.classList.add("wait"); io.observe(li); });
   })();
 
+  // Copy button beside the email address
+  (function () {
+    var button = document.querySelector(".copy");
+    var said = document.querySelector(".copy-said");
+    if (!button || !said) return;
+    var address = button.dataset.copy, timer;
+    button.hidden = false;
+    function show(ok) {
+      button.textContent = ok ? "copied" : "copy";
+      button.classList.toggle("done", ok);
+      said.textContent = ok ? "Email address copied" : "Could not copy. The address is " + address;
+      clearTimeout(timer);
+      timer = setTimeout(function () { button.textContent = "copy"; button.classList.remove("done"); said.textContent = ""; }, 2000);
+    }
+    // Older browsers, or ones that block the clipboard
+    function fallback() {
+      var box = document.createElement("textarea"), ok = false;
+      box.value = address;
+      box.setAttribute("readonly", "");
+      box.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(box);
+      box.select();
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      box.remove();
+      button.focus({ preventScroll: true });
+      show(ok);
+    }
+    button.addEventListener("click", function () {
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(address).then(function () { show(true); }, fallback);
+      else fallback();
+    });
+  })();
+
   // Instagram: fill in the handle to show the buttons
   var IG = "yoonjungg.choi";
   if (IG) document.querySelectorAll("[data-ig]").forEach(function (li) {
