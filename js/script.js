@@ -170,4 +170,54 @@
       });
     });
   })();
+
+  // Photo journal: click a photo to open it larger
+  (function () {
+    var photos = Array.prototype.slice.call(document.querySelectorAll(".journal .ph.has-photo"));
+    if (!photos.length || !window.HTMLDialogElement) return;
+    var root = document.documentElement;
+    var pop = document.createElement("dialog");
+    pop.className = "photo-pop";
+    pop.innerHTML = '<img alt=""><p></p><button type="button" class="photo-close" aria-label="Close photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 L15 15 M15 3 L3 15"/></svg></button>';
+    document.body.appendChild(pop);
+    var big = pop.querySelector("img"), words = pop.querySelector("p");
+    big.addEventListener("load", function () {
+      big.style.setProperty("--ratio", big.naturalWidth / big.naturalHeight);
+      big.style.setProperty("--natural", big.naturalWidth);
+    });
+    function open(figure) {
+      var img = figure.querySelector("img");
+      var cap = figure.parentNode.querySelector(".cap");
+      var text = cap ? cap.textContent.trim() : "";
+      if (img.naturalWidth) {
+        big.style.setProperty("--ratio", img.naturalWidth / img.naturalHeight);
+        big.style.setProperty("--natural", img.naturalWidth);
+      }
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt || text;
+      words.textContent = text;
+      pop.setAttribute("aria-label", text || "Photo");
+      // Keep the page still behind the photo, without a jump where the scrollbar was
+      document.body.style.paddingRight = (window.innerWidth - root.clientWidth) + "px";
+      root.classList.add("photo-open");
+      pop.showModal();
+    }
+    // Click anywhere, or press Escape, to close
+    pop.addEventListener("click", function () { pop.close(); });
+    pop.addEventListener("close", function () {
+      root.classList.remove("photo-open");
+      document.body.style.paddingRight = "";
+    });
+    photos.forEach(function (figure) {
+      var cap = figure.parentNode.querySelector(".cap");
+      figure.classList.add("opens");
+      figure.tabIndex = 0;
+      figure.setAttribute("role", "button");
+      figure.setAttribute("aria-label", "Open photo larger" + (cap ? ": " + cap.textContent.trim() : ""));
+      figure.addEventListener("click", function () { open(figure); });
+      figure.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(figure); }
+      });
+    });
+  })();
 })();
